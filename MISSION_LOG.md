@@ -85,3 +85,32 @@ The five main actions are getting a batch of training data, running it through t
 - Random generation before training
 - Training loss comparison
 - 20-step vs. 500-step generation comparison
+
+
+## Mission 04 – Give It a Memory
+
+### Checkpoint Evidence
+Token embeddings, positional embeddings, causal averaging, and the output layer were created successfully. The checkpoint passed with token IDs shaped (32, 64), token vectors shaped (32, 64, 32), context vectors shaped (32, 64, 32), and logits shaped (32, 64, 65).
+
+### Experiment
+I replaced the causal averaging matrix with an identity matrix and compared the results. Causal averaging produced a loss of 4.2470, while the identity matrix produced a loss of 4.5629. The causal version also produced different predictions because it could use information from earlier characters. The identity matrix only allowed each position to use its own character. This showed me why context is important when predicting what comes next.
+
+### Comprehension Questions
+
+**1. Why is a token ID not enough? Why do we need embeddings?**
+
+A token ID is just a number assigned to a character. Embeddings turn those numbers into vectors that the model can work with and learn from. This gives the model a better way to recognize relationships between characters.
+
+**2. Why is position information necessary?**
+
+Position information is important because the order of words and characters changes their meaning. For example, "dog bites man" and "man bites dog" use the same words but mean different things. Position embeddings help the model understand that order.
+
+**3. What does the lower-triangular matrix enforce?**
+
+The lower-triangular matrix makes sure each position can only use information from itself and earlier positions. It prevents the model from looking ahead at future characters when making predictions.
+
+### Screenshots
+- Token and positional embeddings
+- Causal averaging output
+- Mission 04 checkpoint passed
+- Identity vs. causal averaging experiment
