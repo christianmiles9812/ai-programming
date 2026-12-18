@@ -114,3 +114,32 @@ The lower-triangular matrix makes sure each position can only use information fr
 - Causal averaging output
 - Mission 04 checkpoint passed
 - Identity vs. causal averaging experiment
+
+
+## Mission 05 – Teach It What Matters
+
+### Checkpoint Evidence
+A causal self-attention head was created successfully. The output shape was (32, 64, 16), and the attention weights had a shape of (32, 64, 64). The attention map was lower triangular, and the maximum future attention weight was 0.0. The checkpoint passed.
+
+### Experiment
+I temporarily removed the causal mask and inspected the attention map. Without the mask, the model was able to assign attention to future positions. The maximum future attention weight was 0.2214. This demonstrated why the causal mask is important. Without it, the model could see future information during training, which would make its predictions misleading.
+
+### Comprehension Questions
+
+**1. What are query, key, and value in one sentence each?**
+
+A query is what the current position is looking for, a key helps determine how important another position is, and a value contains the information that gets passed along when attention is calculated.
+
+**2. Why do we scale the dot products by head_size ** -0.5?**
+
+We scale the dot products to keep the numbers from getting too large. This helps softmax produce more balanced attention weights instead of putting almost all the attention on one position.
+
+**3. Why must the mask be applied before softmax?**
+
+The mask must be applied before softmax so future positions are removed from the calculations completely. If we apply it afterward, future positions could still receive attention.
+
+### Screenshots
+- Attention head output
+- Lower-triangular attention map
+- Mission 05 checkpoint passed
+- Attention map with causal mask removed
