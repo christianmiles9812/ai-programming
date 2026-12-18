@@ -27,3 +27,32 @@ We keep validation separate so we can test the model using text it has not train
 - Dataset character counts
 - Mission 01 checkpoint passed
 - Three text samples from the experiment
+
+
+## Mission 02 – Invent an Alphabet
+
+### Checkpoint Evidence
+The character tokenizer successfully converted text into integer IDs and decoded them back into the original text. The vocabulary contained 65 unique characters. The batch checkpoint passed with input and target shapes of (32, 8), and the shifted-target assertion passed.
+
+### Experiment
+I changed BLOCK_SIZE from 8 to 64 and compared the decoded outputs. With a block size of 8, the model received only 8 characters of context. With a block size of 64, it received 64 characters and could see a much longer section of text. The vocabulary stayed at 65 characters because changing the block size does not change the available characters. This showed me how context length affects the amount of information available to the model.
+
+### Comprehension Questions
+
+**1. Why do we use character tokens instead of words or subwords in this project?**
+
+We use character tokens because they are simpler to work with and easier to understand when building a language model from scratch. It also gives us a smaller vocabulary and lets the model learn how individual characters form words.
+
+**2. What does it mean if encode → decode changes the phrase?**
+
+It means something went wrong during the conversion process. The tokenizer should be able to convert text into numbers and back without changing the original phrase. If the phrase changes, some information may have been lost.
+
+**3. What does BLOCK_SIZE control, and what does BATCH_SIZE control?**
+
+BLOCK_SIZE controls how many characters the model can look at when making its next prediction. BATCH_SIZE controls how many separate training examples are processed at the same time.
+
+### Screenshots
+- Tokenizer vocabulary and encode/decode output
+- Batch input and target shapes
+- Mission 02 checkpoint passed
+- BLOCK_SIZE 8 vs. 64 experiment
