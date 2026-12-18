@@ -56,3 +56,32 @@ BLOCK_SIZE controls how many characters the model can look at when making its ne
 - Batch input and target shapes
 - Mission 02 checkpoint passed
 - BLOCK_SIZE 8 vs. 64 experiment
+
+
+## Mission 03 – Make It Speak Badly
+
+### Checkpoint Evidence
+The Bigram Language Model was created successfully and generated text before and after training. Both models trained without errors, and the training loss decreased.
+
+### Experiment
+I trained one model for 20 steps and another for 500 steps using the same starting weights. The 20-step model generated mostly random characters with very little recognizable structure. The 500-step model produced more recognizable word-like combinations, better spacing, and some punctuation. However, it still contained misspelled words and nonsense. The loss also decreased from 4.7749 to 2.5520 for the 500-step model, compared to a smaller decrease from 4.6982 to 4.4906 for the 20-step model. This showed me that training longer helped the model learn more patterns from the text.
+
+### Comprehension Questions
+
+**1. Why build a bigram model first when we know it will be bad?**
+
+We build a bigram model first because it gives us a simple way to understand how a language model predicts the next character. It helps us learn the basics of training, predictions, and loss before moving on to more complicated models.
+
+**2. What are logits?**
+
+Logits are the raw scores the model produces for each possible next character. The model uses these scores to figure out which characters are more likely to come next.
+
+**3. What are the five important actions in the training loop?**
+
+The five main actions are getting a batch of training data, running it through the model, calculating the loss, clearing the previous gradients, and using backpropagation and the optimizer to update the model's weights.
+
+### Screenshots
+- Bigram model creation
+- Random generation before training
+- Training loss comparison
+- 20-step vs. 500-step generation comparison
