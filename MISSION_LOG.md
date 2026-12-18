@@ -173,3 +173,41 @@ The feed-forward network processes the information collected by attention and he
 - Mission 06 checkpoint passed
 - Transformer training results
 - Generated Shakespeare-style text
+
+
+## Mission 07 – Final Transformer Evaluation
+
+### Checkpoint Evidence
+A fresh Transformer was evaluated before training. Its initial training loss was 4.2895 and validation loss was 4.2925. The model was trained for 1,500 steps, reducing training loss to 1.8952 and validation loss to 2.0047.
+
+### Experiments
+I compared text generation at temperatures 0.5, 1.0, and 1.5. Lower temperatures produced more predictable text, while higher temperatures produced more random output.
+
+I also tested the trained Transformer using LERA and ROMEO prompts. The model generated Shakespeare-style dialogue with recognizable character names and sentence structure.
+
+Finally, I compared a random Transformer, a trained Bigram model, and the trained Transformer. The trained Transformer produced more recognizable dialogue patterns than the other models.
+
+### Model Saved
+The trained Transformer was saved as final_gpt_model.pt. The saved file contains the model weights, vocabulary mappings, and architecture settings.
+
+### Comprehension Questions
+
+**1. Why do we separate training and validation data?**
+
+We separate training and validation data so we can test how well the model works with text it has not trained on. This helps us see if the model is learning patterns instead of just memorizing the training data.
+
+**2. What does temperature control?**
+
+Temperature controls how predictable or random the generated text is. A lower temperature makes the model more predictable, while a higher temperature makes its output more random.
+
+**3. Why save the trained model?**
+
+Saving the trained model allows us to use it again without having to train it from scratch. It also gives us a way to keep our progress and share the model.
+
+### Screenshots
+- Untrained Transformer baseline
+- Training and validation loss
+- Temperature experiment
+- Saved model
+- LERA and ROMEO prompt tests
+- Three-model comparison
