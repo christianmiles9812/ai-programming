@@ -143,3 +143,33 @@ The mask must be applied before softmax so future positions are removed from the
 - Lower-triangular attention map
 - Mission 05 checkpoint passed
 - Attention map with causal mask removed
+
+
+## Mission 06 – Assemble the Transformer
+
+### Checkpoint Evidence
+The complete GPT-style Transformer was created successfully with 816,705 parameters. It used 128 embedding dimensions, 4 attention heads, 4 Transformer layers, and 0.15 dropout. The model passed the input and output shape checkpoint with logits shaped (32, 64, 65).
+
+### Experiment
+I trained the Transformer for 500 steps. The initial loss was 4.2801, and the loss decreased to 2.3305 by step 500. I then generated 500 characters using the trained model. The output included recognizable character names, dialogue formatting, and some Shakespeare-style language, although it still contained spelling and grammar mistakes. This showed me how combining attention, feed-forward networks, and residual connections can help a language model learn more complex patterns.
+
+### Comprehension Questions
+
+**1. What does multi-head attention add compared with one attention head?**
+
+Multi-head attention allows the model to look at information in different ways at the same time. Each head can learn different relationships between characters and use that information to improve predictions.
+
+**2. Why use residual connections?**
+
+Residual connections help information move through the network without getting lost. They also make it easier to train deeper models.
+
+**3. What does the feed-forward network do after attention?**
+
+The feed-forward network processes the information collected by attention and helps the model learn more complex patterns before passing it to the next layer.
+
+### Screenshots
+- Transformer components created
+- Complete GPT model created
+- Mission 06 checkpoint passed
+- Transformer training results
+- Generated Shakespeare-style text
