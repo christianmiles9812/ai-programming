@@ -153,6 +153,10 @@ The complete GPT-style Transformer was created successfully with 816,705 paramet
 ### Experiment
 I trained the Transformer for 500 steps. The initial loss was 4.2801, and the loss decreased to 2.3305 by step 500. I then generated 500 characters using the trained model. The output included recognizable character names, dialogue formatting, and some Shakespeare-style language, although it still contained spelling and grammar mistakes. This showed me how combining attention, feed-forward networks, and residual connections can help a language model learn more complex patterns.
 
+I compared Transformer models using 1, 2, and 4 layers without training them. The 1-layer model had 223,041 parameters, the 2-layer model had 420,929 parameters, and the 4-layer model had 816,705 parameters.
+
+The number of parameters increased as more layers were added. I expected the 4-layer model to train the slowest because it has the most parameters and requires more calculations. The 1-layer model should train the fastest, while the 2-layer model should be somewhere in between.
+
 ### Comprehension Questions
 
 **1. What does multi-head attention add compared with one attention head?**
